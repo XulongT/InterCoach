@@ -20,7 +20,7 @@
 
 InterCoach turns a learner's goal and practice context into a training task, provides role-aware guidance with a virtual counterpart, and uses performance feedback to guide focused re-practice. Its Construction, Practice, and Correction Agents form a continuous workflow across reference-guided yoga, cooperative partner dance, and adversarial boxing.
 
-## 📦 Installation
+## 📦 Run the local preview
 
 Requires **Node.js 22 or newer**.
 
@@ -29,10 +29,22 @@ npm ci
 npm start
 ```
 
-Open http://localhost:8080. Build the client separately with `npm run build`.
-The server binds to `127.0.0.1` by default; use `PORT` to choose another port.
+Open http://localhost:8080 to orbit and zoom the 3D scene. On a compatible
+headset, enter XR from the same preview. The current checkout provides the scene
+preview and XR session controls.
 
-### 🛠️ Set up the Environment
+`npm start` builds the browser bundle before starting the local server. Use
+`npm run build` to build the bundle on its own. Node.js is sufficient for the
+preview.
+
+To confirm the server is responding, open
+http://localhost:8080/api/health. It returns `{"ok":true,"project":"InterCoach"}`.
+The server binds to `127.0.0.1` by default. Set `PORT` if 8080 is already in use.
+
+### 🛠️ Set up the optional Python research environment
+
+The following steps install the Python research dependencies on Linux with
+CUDA 12.8. They are separate from running the browser preview.
 
 **1. Create the environment.**
 
@@ -57,7 +69,6 @@ MAX_JOBS=4 NVCC_THREADS=2 CAUSAL_CONV1D_FORCE_BUILD=TRUE MAMBA_FORCE_BUILD=TRUE 
   python -m pip install --no-build-isolation -c requirements.txt \
   causal-conv1d==1.5.3.post1 mamba-ssm==2.2.6.post3
 python -m pip install --no-build-isolation -r requirements.txt
-python -m pip install -e . --no-deps
 ```
 
 ## 🥽 Connect Meta Quest
@@ -68,7 +79,9 @@ With developer mode enabled and the headset authorized through Android Platform 
 adb reverse tcp:8080 tcp:8080
 ```
 
-Then open http://localhost:8080 in Quest Browser. Immersive mode requires a compatible browser and a secure context (HTTPS or localhost).
+Then open http://localhost:8080 in Quest Browser. If you changed `PORT`, use
+the same port in the `adb reverse` command and headset URL. Immersive mode
+requires a compatible browser and a secure context (HTTPS or localhost).
 
 ## 🙏 Acknowledgements
 
